@@ -4,7 +4,7 @@ A comprehensive data science project that uses NASA Earth observation data and v
 
 ## 🎯 Project Overview
 
-This project addresses UN Sustainable Development Goal 11 (Sustainable Cities and Communities) by developing predictive models to identify cities at risk of infrastructure strain due to rapid population growth. The model combines satellite data, demographic projections, and infrastructure assessments to guide data-driven urban planning decisions.
+This project addresses UN Sustainable Development Goal 11 (Sustainable Cities and Communities) by developing predictive models to identify cities at risk of infrastructure strain due to rapid population growth. The model combines demographic projections, economic indicators, and infrastructure assessments to guide data-driven urban planning decisions.
 
 ## 🚀 Features
 
@@ -18,20 +18,19 @@ This project addresses UN Sustainable Development Goal 11 (Sustainable Cities an
 ## 📊 Data Sources
 
 ### Primary APIs and Datasets
-- **NASA Earthdata**: Satellite imagery and environmental data
-- **World Bank Open Data API**: Urban development indicators
-- **UN World Urbanization Prospects**: Population projections
-- **OpenStreetMap**: Infrastructure mapping data
+- **World Bank Open Data API**: Urban development indicators and economic data
+- **Mapbox APIs**: Infrastructure and geospatial data
 - **Global Human Settlement Layer (GHSL)**: Urban extent data
+- **Alternative satellite sources**: Google Earth Engine (optional)
 
 ## 🛠️ Technology Stack
 
 - **Python 3.8+**: Core programming language
 - **Pandas/NumPy**: Data manipulation and analysis
 - **Scikit-learn/XGBoost**: Machine learning models
-- **GeoPandas/Rasterio**: Geospatial data processing
+- **GeoPandas**: Geospatial data processing
 - **Plotly/Dash**: Interactive visualizations
-- **NASA Earthaccess**: Earth observation data access
+- **Requests**: API data collection
 - **Streamlit**: Dashboard deployment
 
 ## 📁 Project Structure
@@ -61,10 +60,11 @@ This project addresses UN Sustainable Development Goal 11 (Sustainable Cities an
    pip install -r requirements.txt
    ```
 
-2. **Configure API Keys**
+2. **Configure Environment (optional)**
    ```bash
    cp .env.example .env
-   # Add your NASA Earthdata, World Bank API keys
+   # World Bank API requires no authentication
+   # Add other API keys if using additional services
    ```
 
 3. **Run Data Collection**
@@ -96,7 +96,7 @@ This project addresses UN Sustainable Development Goal 11 (Sustainable Cities an
 
 ### UN Data APIs
 - **Purpose**: Population projections, urban growth statistics
-- **Access**: Free access to World Urbanization Prospects data
+- **Access**: Mapbox API token required for enhanced infrastructure data
 - **Format**: CSV downloads and REST API
 
 ## 📈 Model Components
@@ -131,4 +131,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - NASA Earthdata for satellite observation data
 - World Bank for urban development indicators
 - UN Department of Economic and Social Affairs for population data
-- OpenStreetMap contributors for infrastructure mapping
+- Mapbox for geospatial and infrastructure APIs
