@@ -1,0 +1,73 @@
+INFRASTRUCTURE ML MODELS PERFORMANCE REPORT
+==================================================
+
+HOSPITALS NEEDED 2040 PREDICTION MODELS:
+----------------------------------------
+Random Forest:
+  • MAE: 78.90
+  • RMSE: 160.19
+  • R²: 0.976
+
+Gradient Boosting:
+  • MAE: 69.03
+  • RMSE: 150.29
+  • R²: 0.979
+
+AdaBoost:
+  • MAE: 92.67
+  • RMSE: 134.33
+  • R²: 0.983
+
+Bagging:
+  • MAE: 31.72
+  • RMSE: 57.28
+  • R²: 0.997
+
+Ridge Regression:
+  • MAE: 34.05
+  • RMSE: 49.88
+  • R²: 0.998
+
+Lasso Regression:
+  • MAE: 32.14
+  • RMSE: 46.10
+  • R²: 0.998
+
+BEST MODEL: Lasso Regression
+PERFORMANCE: R² = 0.998
+
+SCHOOLS NEEDED 2040 PREDICTION MODELS:
+----------------------------------------
+Random Forest:
+  • MAE: 1266.58
+  • RMSE: 2834.20
+  • R²: 0.963
+
+Gradient Boosting:
+  • MAE: 1480.16
+  • RMSE: 3480.81
+  • R²: 0.944
+
+AdaBoost:
+  • MAE: 1817.80
+  • RMSE: 3170.37
+  • R²: 0.953
+
+Bagging:
+  • MAE: 500.11
+  • RMSE: 1075.10
+  • R²: 0.995
+
+Ridge Regression:
+  • MAE: 145.98
+  • RMSE: 198.72
+  • R²: 1.000
+
+Lasso Regression:
+  • MAE: 114.98
+  • RMSE: 207.16
+  • R²: 1.000
+
+BEST MODEL: Ridge Regression
+PERFORMANCE: R² = 1.000
+

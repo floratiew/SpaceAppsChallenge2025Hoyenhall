@@ -19,7 +19,8 @@ This project addresses UN Sustainable Development Goal 11 (Sustainable Cities an
 
 ### Primary APIs and Datasets
 - **World Bank Open Data API**: Urban development indicators and economic data
-- **Mapbox APIs**: Infrastructure and geospatial data
+- **UN World Urbanization Prospects**: Population projections
+- **OpenStreetMap**: Infrastructure mapping data
 - **Global Human Settlement Layer (GHSL)**: Urban extent data
 - **Alternative satellite sources**: Google Earth Engine (optional)
 
@@ -96,7 +97,7 @@ This project addresses UN Sustainable Development Goal 11 (Sustainable Cities an
 
 ### UN Data APIs
 - **Purpose**: Population projections, urban growth statistics
-- **Access**: Mapbox API token required for enhanced infrastructure data
+- **Access**: Free access to World Urbanization Prospects data
 - **Format**: CSV downloads and REST API
 
 ## 📈 Model Components
@@ -131,4 +132,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - NASA Earthdata for satellite observation data
 - World Bank for urban development indicators
 - UN Department of Economic and Social Affairs for population data
-- Mapbox for geospatial and infrastructure APIs
+- OpenStreetMap contributors for infrastructure mapping

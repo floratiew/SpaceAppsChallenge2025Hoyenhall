@@ -1,0 +1,37 @@
+WORLD BANK + OPENSTREETMAP DATA - DATASET SUMMARY
+============================================================
+Generated: 2025-10-04 18:43:03
+Focus: EU Countries Only
+
+DATASET: WORLD_BANK
+  Records: 700
+  Columns: 26
+  File: world_bank.csv
+  Columns: country, countryiso3code, date, land_area_km2, access_to_electricity_pct, electricity_consumption_per_capita, renewable_water_per_capita, mobile_cellular_subscriptions_per_100, internet_users_pct, gdp_usd, gdp_growth_annual_pct, gdp_per_capita_current_usd, adult_literacy_rate_pct, primary_school_enrollment_net_pct, access_to_water_pct, hospital_beds_per_1000, physicians_per_1000, access_to_basic_sanitation_pct, gini_index, unemployment_total_pct, life_expectancy_at_birth, population_growth_annual_pct, total_population, urban_growth_rate, urban_population, urban_population_pct
+
+DATASET: CITY_INFRASTRUCTURE
+  Records: 61
+  Columns: 16
+  File: city_infrastructure.csv
+  Columns: city_name, country_name, country_code, country_iso, schools_count, hospitals_count, universities_count, kindergartens_count, clinics_count, doctors_count, latitude, longitude, total_educational, total_healthcare, total_amenities, sample_facilities
+
+DATASET: COUNTRY_SUMMARY
+  Records: 300
+  Columns: 31
+  File: country_summary.csv
+  Columns: country, countryiso3code, date, land_area_km2, access_to_electricity_pct, electricity_consumption_per_capita, renewable_water_per_capita, mobile_cellular_subscriptions_per_100, internet_users_pct, gdp_usd, gdp_growth_annual_pct, gdp_per_capita_current_usd, adult_literacy_rate_pct, primary_school_enrollment_net_pct, access_to_water_pct, hospital_beds_per_1000, physicians_per_1000, access_to_basic_sanitation_pct, gini_index, unemployment_total_pct, life_expectancy_at_birth, population_growth_annual_pct, total_population, urban_growth_rate, urban_population, urban_population_pct, country_iso, schools_count, hospitals_count, total_amenities, cities_count
+
+DATASET: CITIES_WITH_POPULATION
+  Records: 61
+  Columns: 26
+  File: cities_with_population.csv
+  Columns: city_name, country_name, country_code, country_iso, latitude, longitude, schools_count, hospitals_count, total_amenities, estimated_population, estimated_area_km2, population_density_per_km2, population_share_of_country, urban_population_share, facilities_per_1000_people, schools_per_1000_people, hospitals_per_1000_people, wb_date, country_total_population, country_urban_population, country_land_area_km2, gdp_per_capita_current_usd, life_expectancy_at_birth, access_to_electricity_pct, hospital_beds_per_1000, physicians_per_1000
+
+DATASET: COUNTRY_POPULATION_SUMMARY
+  Records: 12
+  Columns: 23
+  File: country_population_summary.csv
+  Columns: country_iso, country_name, total_cities_population, avg_city_population, city_population_std, cities_count, total_cities_area_km2, avg_city_area_km2, avg_population_density, median_population_density, total_facilities, avg_facilities_per_city, total_schools, total_hospitals, avg_facilities_per_1000_people, country_total_population, country_urban_population, country_land_area_km2, gdp_per_capita_usd, urban_coverage_pct, land_coverage_pct, largest_city_population, population_concentration_index
+
+TOTAL RECORDS: 1,134
+TOTAL DATASETS: 5
