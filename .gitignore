@@ -75,3 +75,6 @@ local.properties
 # API Keys and sensitive data
 nasa_credentials.txt
 api_keys.txt
+
+# Main script (not needed for web app)
+main.py
