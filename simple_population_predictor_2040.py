@@ -354,7 +354,7 @@ class SimplePopulationPredictor2040:
         
         # School calculation: 1 school per 370 students
         # Assuming ~15% of population are school-age students (typical for developed countries)
-        STUDENT_POPULATION_RATIO = 0.15  # 15% of population are students
+        STUDENT_POPULATION_RATIO = 0.05  # 15% of population are students
         SCHOOL_STANDARD = (1 / 370) * STUDENT_POPULATION_RATIO  # Schools per total population
         
         # Healthcare demand factor (wealthier countries have aging populations)

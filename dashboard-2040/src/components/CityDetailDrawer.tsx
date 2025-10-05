@@ -103,10 +103,10 @@ export const CityDetailDrawer = ({ city, isOpen, onClose }: CityDetailDrawerProp
               </div>
             </div>
 
-            {/* Placeholder Notice */}
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-              <div className="text-sm text-yellow-800">
-                <strong>Note:</strong> This is placeholder data. Values update automatically when the ML API is connected.
+            {/* Data Source Notice */}
+            <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+              <div className="text-sm text-green-800">
+                <strong>Real Data:</strong> Infrastructure analysis based on ML predictions from comprehensive demographic and economic indicators.
               </div>
             </div>
           </div>

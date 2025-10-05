@@ -85,13 +85,13 @@ function App() {
                 Urban Resource Stress 2040
               </h1>
               <p className="text-sm text-gray-600">
-                Placeholder scores today; ML API later
+                Real infrastructure analysis from ML predictions
               </p>
             </div>
             <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-2 text-yellow-600">
+              <div className="flex items-center space-x-2 text-green-600">
                 <AlertTriangle className="w-4 h-4" />
-                <span className="text-sm">Placeholder Data</span>
+                <span className="text-sm">Real Data Analysis</span>
               </div>
               <div className="flex items-center space-x-2">
                 <button

@@ -104,7 +104,8 @@ src/
 │   ├── AccessibilityControls.tsx # A11y controls
 │   └── TierPill.tsx        # Severity badges
 ├── data/                   # Data providers
-│   ├── mockData.ts         # Placeholder data
+│   ├── csvDataLoader.ts    # Real city data with calculated stress drivers
+│   ├── mockData.ts         # Legacy placeholder data (not used)
 │   └── geoJsonData.ts      # GeoJSON conversion
 ├── hooks/                  # Custom React hooks
 │   └── useFilters.ts       # Filter logic
@@ -157,15 +158,21 @@ interface CityScore {
 - **Click**: Opens city detail drawer
 - **Pan/Zoom**: Smooth navigation with MapLibre GL JS
 
-## API Integration
+## Data Integration
 
 ### Current Implementation
 
-The app currently uses mock data from `src/data/mockData.ts`. To connect to a real API:
+The app now uses real data from `src/data/csvDataLoader.ts` with calculated stress drivers based on:
 
-1. Update `src/data/mockData.ts` to fetch from your API
-2. Ensure the response matches the `CityScore` interface
-3. Update the `VITE_API_URL` environment variable
+1. **Real Infrastructure Analysis**: Hospital and school capacity gaps from ML predictions
+2. **Population Projections**: 2040 demographic forecasts with growth rate analysis  
+3. **Economic Indicators**: GDP per capita and unemployment data from World Bank
+4. **Calculated Stress Drivers**: Real infrastructure shortfalls, not placeholder values
+
+### Data Sources
+- 70 European cities with comprehensive infrastructure analysis
+- Real coordinates and population density projections
+- Calculated severity scores based on actual infrastructure gaps
 
 ### Example API Integration
 
