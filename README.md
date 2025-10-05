@@ -220,35 +220,50 @@ schools_needed = (population_2040 * 0.15 * (1/370)) - current_schools
 gap_percentage = ((required - current) / required) * 100
 ```
 
-## 🚀 Quick Start
+### 3️⃣ Run ML Prediction Engine
 
-1. **Clone and Setup**
-   ```bash
-   cd tekna
-   pip install -r requirements.txt
-   ```
+```bash
+# Generate 2040 predictions
+python predictor_2040.py
 
-2. **Configure Environment (optional)**
-   ```bash
-   cp .env.example .env
-   # World Bank API requires no authentication
-   # Add other API keys if using additional services
-   ```
+# This will create:
+# - datasets/simple_cities_population_2040.csv
+# - datasets/simple_cities_2040_dashboard.csv
+# - datasets/ml_training_infrastructure_2040.csv
+# - population_predictions_ml_comparison_2040.png
+```
 
-3. **Run Data Collection**
-   ```bash
-   python src/data_collection/collect_all_data.py
-   ```
+### 4️⃣ Setup Dashboard
 
-4. **Train Models**
-   ```bash
-   python src/models/train_prediction_model.py
-   ```
+```bash
+cd dashboard-2040
 
-5. **Launch Dashboard**
-   ```bash
-   streamlit run dashboard/app.py
-   ```
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+### 5️⃣ Access Dashboard
+
+Open http://localhost:5173 in your browser to view the **Urban Resource Stress 2040 Dashboard**.
+
+## 🌐 Deployment
+
+### Deploy to Render
+
+Your dashboard is ready for deployment with the following configuration:
+
+```yaml
+# Render Settings
+Name: urban-stress-dashboard-2040
+Repository: floratiew/teknaHackathon
+Branch: main
+Root Directory: dashboard-2040
+Build Command: npm ci && npm run build
+Publish Directory: dist
+```
 
 ## 🔑 API Information
 
@@ -321,14 +336,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 📊 **Predicting Urban Futures, One City at a Time** | Built with ❤️ for sustainable urban development
-
-## 📜 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🙏 Acknowledgments
-
-- NASA Earthdata for satellite observation data
-- World Bank for urban development indicators
-- UN Department of Economic and Social Affairs for population data
-- OpenStreetMap contributors for infrastructure mapping
