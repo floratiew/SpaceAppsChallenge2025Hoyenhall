@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Download, AlertTriangle, Map as MapIcon, Table as TableIcon } from 'lucide-react'
 import { CityScore } from './types'
-import { getCityScores } from './data/mockData'
+import { getCityScores } from './data/csvDataLoader'
 import { FilterBar } from './components/FilterBar'
 import { RankingTable } from './components/RankingTable'
 import { CityDetailDrawer } from './components/CityDetailDrawer'

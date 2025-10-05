@@ -90,7 +90,7 @@ def get_world_bank_data(countries=None, indicators=None):
             url = f"{base_url}/{country_str}/indicator/{indicator}"
             params = {
                 'format': 'json',
-                'date': '2000:2024',  # Last 24 years
+                'date': '2010:2024',  # Last 14 years
                 'per_page': 1000
             }
             
@@ -202,11 +202,11 @@ def get_osm_data_eu_countries():
         {'name': 'Belgium', 'code': 'BE', 'iso': 'BEL', 
          'major_cities': ['Brussels', 'Bruxelles', 'Antwerp', 'Antwerpen', 'Ghent', 'Gent', 'Charleroi', 'Liège', 'Bruges', 'Brugge']},
         {'name': 'Bulgaria', 'code': 'BG', 'iso': 'BGR', 
-         'major_cities': ['Sofia', 'Plovdiv', 'Varna', 'Burgas', 'Ruse', 'Stara Zagora']},
+         'major_cities': ['Sofia', 'Plovdiv', 'Burgas', 'Ruse', 'Stara Zagora']},
         {'name': 'Croatia', 'code': 'HR', 'iso': 'HRV', 
          'major_cities': ['Zagreb', 'Split', 'Rijeka', 'Osijek', 'Zadar', 'Pula']},
         {'name': 'Cyprus', 'code': 'CY', 'iso': 'CYP', 
-         'major_cities': ['Nicosia', 'Limassol', 'Larnaca', 'Paphos']},
+         'major_cities': ['Nicosia', 'Limassol', 'Paphos']},
         {'name': 'Czech Republic', 'code': 'CZ', 'iso': 'CZE', 
          'major_cities': ['Prague', 'Praha', 'Brno', 'Ostrava', 'Plzen', 'Liberec', 'Olomouc']},
         {'name': 'Denmark', 'code': 'DK', 'iso': 'DNK', 
@@ -220,7 +220,7 @@ def get_osm_data_eu_countries():
         {'name': 'Germany', 'code': 'DE', 'iso': 'DEU', 
          'major_cities': ['Berlin', 'Hamburg', 'München', 'Munich', 'Köln', 'Cologne', 'Frankfurt', 'Stuttgart', 'Düsseldorf', 'Dortmund', 'Essen', 'Leipzig', 'Bremen', 'Dresden', 'Hannover']},
         {'name': 'Greece', 'code': 'GR', 'iso': 'GRC', 
-         'major_cities': ['Athens', 'Athina', 'Thessaloniki', 'Patras', 'Heraklion', 'Larissa', 'Volos']},
+         'major_cities': [ 'Athina', 'Thessaloniki', 'Patras', 'Larissa', 'Volos']},
         {'name': 'Hungary', 'code': 'HU', 'iso': 'HUN', 
          'major_cities': ['Budapest', 'Debrecen', 'Szeged', 'Miskolc', 'Pécs', 'Győr']},
         {'name': 'Ireland', 'code': 'IE', 'iso': 'IRL', 
@@ -244,7 +244,7 @@ def get_osm_data_eu_countries():
         {'name': 'Romania', 'code': 'RO', 'iso': 'ROU', 
          'major_cities': ['Bucharest', 'București', 'Cluj-Napoca', 'Timișoara', 'Iași', 'Constanța', 'Craiova', 'Brașov', 'Galați']},
         {'name': 'Slovakia', 'code': 'SK', 'iso': 'SVK', 
-         'major_cities': ['Bratislava', 'Košice', 'Prešov', 'Žilina', 'Banská Bystrica', 'Nitra']},
+         'major_cities': ['Bratislava', 'Košice', 'Prešov', 'Žilina', 'Banská Bystrica']},
         {'name': 'Slovenia', 'code': 'SI', 'iso': 'SVN', 
          'major_cities': ['Ljubljana', 'Maribor', 'Celje', 'Kranj', 'Velenje']},
         {'name': 'Spain', 'code': 'ES', 'iso': 'ESP', 

@@ -137,23 +137,17 @@ class PopulationPredictor2040:
         return df
     
     def predict_population_2040_method1(self, df):
-        """Method 1: Real growth rate projection (if available) or regional fallback"""
-        print("📊 Method 1: Growth rate projection...")
+        """Method 1: Regional growth rate projection"""
+        print("📊 Method 1: Regional growth rate projection...")
         
         # Years from 2024 to 2040
         years_ahead = 2040 - 2024
         
-        # Check if we have real growth rate data in the CSV
-        if 'growth_rate' in df.columns or 'annual_growth_rate' in df.columns:
-            print("   ✅ Using REAL growth rate data from CSV")
-            # Use actual growth rates from your data
-            growth_col = 'growth_rate' if 'growth_rate' in df.columns else 'annual_growth_rate'
-            df['base_growth_rate'] = df[growth_col]
-        else:
-            print("   ⚠️ No growth rate column found - using assumed regional rates")
-            # Fallback to regional growth rates
-            regional_rates = self.growth_patterns['regional_rates']
-            df['base_growth_rate'] = df['region'].map(regional_rates)
+        # Base regional growth rates
+        regional_rates = self.growth_patterns['regional_rates']
+        
+        # Apply regional growth rates
+        df['base_growth_rate'] = df['region'].map(regional_rates)
         
         # Adjust for economic factors
         gdp_categories = pd.cut(df['gdp_per_capita_current_usd'], 
