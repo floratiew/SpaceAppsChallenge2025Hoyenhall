@@ -2,25 +2,25 @@
 
 This document provides comprehensive information about APIs and data sources you can use to collect data for predicting urban infrastructure strain in rapidly growing cities.
 
-## 🛰️ NASA Earth Observation APIs
+## 🛰️ Satellite Data APIs (Alternative to NASA)
 
-### 1. NASA Earthdata API
-- **Purpose**: Satellite imagery, land use change, urban heat islands, vegetation indices
-- **Access**: Free with NASA Earthdata account
+### 1. Google Earth Engine
+- **Purpose**: Large-scale geospatial analysis, satellite imagery processing
+- **Access**: Free for research and education
 - **Key Datasets**:
-  - MODIS (vegetation, land cover, temperature)
   - Landsat (urban extent, land use change)
-  - VIIRS (nighttime lights - urban activity indicator)
-  - GRACE (groundwater depletion)
-- **Python Library**: `earthaccess`
-- **Registration**: https://urs.earthdata.nasa.gov/
-- **Documentation**: https://earthdata.nasa.gov/
+  - Sentinel (high-resolution monitoring)
+  - MODIS (vegetation, land cover, temperature)
+  - Population and urbanization datasets
+- **Python Library**: `earthengine-api`
+- **Registration**: https://earthengine.google.com/
+- **Documentation**: https://developers.google.com/earth-engine/
 
-### 2. NASA Giovanni API
-- **Purpose**: Time series analysis of Earth data
-- **Access**: Free, no registration required
-- **Use Case**: Track environmental changes over time
-- **URL**: https://giovanni.gsfc.nasa.gov/giovanni/
+### 2. Sentinel Hub (ESA Copernicus)
+- **Purpose**: European satellite data access
+- **Access**: Free tier available
+- **Use Case**: High-resolution urban monitoring
+- **URL**: https://www.sentinel-hub.com/
 
 ## 🏛️ International Development APIs
 
@@ -39,17 +39,7 @@ This document provides comprehensive information about APIs and data sources you
 - **Format**: JSON, XML, CSV
 - **Example**: `https://api.worldbank.org/v2/country/all/indicator/SP.URB.GROW?format=json&date=2010:2024`
 
-### 4. UN Data APIs
-- **Purpose**: Population projections, urbanization statistics
-- **Access**: Free, various formats
-- **Key Sources**:
-  - World Urbanization Prospects
-  - Population Division data
-  - Sustainable Development Goals indicators
-- **URL**: https://data.un.org/
-- **API**: http://data.un.org/ws/
-
-### 5. OECD API
+### 4. OECD API
 - **Purpose**: Development indicators for member countries
 - **Access**: Free for most data
 - **Key Datasets**: Regional statistics, urban indicators
@@ -57,16 +47,17 @@ This document provides comprehensive information about APIs and data sources you
 
 ## 🗺️ Geographic and Infrastructure APIs
 
-### 6. OpenStreetMap APIs
-- **Purpose**: Infrastructure mapping, roads, hospitals, schools, utilities
-- **Access**: Free, rate-limited
+### 5. Mapbox APIs
+- **Purpose**: Infrastructure mapping, geocoding, places data
+- **Access**: API token required (free tier available)
 - **APIs**:
-  - Overpass API: Complex queries for infrastructure
-  - Nominatim: Geocoding and place searches
-- **Overpass URL**: https://overpass-api.de/api/interpreter
-- **Python Library**: `overpy`, `osmnx`
+  - Geocoding API: Convert addresses to coordinates
+  - Places API: Find nearby infrastructure facilities
+  - Datasets API: Upload and manage custom data
+- **Base URL**: https://api.mapbox.com/
+- **Python Library**: `requests` (direct API calls)
 
-### 7. Google Earth Engine
+### 6. Google Earth Engine
 - **Purpose**: Advanced satellite data processing
 - **Access**: Free for research/education, paid for commercial
 - **Capabilities**: Large-scale geospatial analysis
@@ -164,14 +155,13 @@ This document provides comprehensive information about APIs and data sources you
 
 ### Phase 1: Core Data Collection
 1. **World Bank API** - Primary socioeconomic indicators
-2. **UN Population Data** - Growth projections
-3. **NASA Earthdata** - Environmental monitoring
-4. **OpenStreetMap** - Infrastructure mapping
+2. **Mapbox APIs** - Infrastructure and geospatial data
+3. **GHSL Data** - Urban extent processing
 
 ### Phase 2: Enhanced Analysis
-1. **Google Earth Engine** - Advanced satellite analysis
-2. **GHSL Data** - Urban extent processing
-3. **Climate APIs** - Environmental stress factors
+1. **Google Earth Engine** - Satellite analysis (if needed)
+2. **Climate APIs** - Environmental stress factors
+3. **Additional infrastructure APIs** - Enhanced mapping
 
 ### Phase 3: Real-time Monitoring
 1. **Social media APIs** - Sentiment analysis
@@ -201,19 +191,24 @@ def get_world_bank_data(country_codes, indicators, years="2010:2024"):
     response = requests.get(url, params=params)
     return response.json()
 
-# NASA Earthdata Example
-import earthaccess
+# Mapbox Places API Example
+import requests
 
-def search_nasa_data(bbox, start_date, end_date):
-    earthaccess.login(persist=True)
+def get_infrastructure_data(longitude, latitude, access_token):
+    """Get nearby infrastructure using Mapbox Places API"""
+    base_url = "https://api.mapbox.com/geocoding/v5/mapbox.places"
     
-    results = earthaccess.search_data(
-        short_name="MOD13Q1",  # MODIS Vegetation Indices
-        bounding_box=bbox,
-        temporal=(start_date, end_date)
-    )
+    # Search for hospitals near coordinates
+    hospital_url = f"{base_url}/hospital.json"
+    params = {
+        'proximity': f"{longitude},{latitude}",
+        'access_token': access_token,
+        'limit': 10,
+        'types': 'poi'
+    }
     
-    return results
+    response = requests.get(hospital_url, params=params)
+    return response.json()
 ```
 
 ### Rate Limiting and Best Practices
