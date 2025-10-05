@@ -578,8 +578,7 @@ class SimplePopulationPredictor2040:
         plt.ylabel('')
         
         plt.tight_layout()
-        plt.savefig('simple_population_predictions_2040.png', dpi=300, bbox_inches='tight')
-        print("   ✅ Visualization saved as 'simple_population_predictions_2040.png'")
+        plt.savefig('predictions_2040.png', dpi=300, bbox_inches='tight')
     
     def run_prediction(self, use_ml=True):
         """Main prediction pipeline with optional ML approach"""
