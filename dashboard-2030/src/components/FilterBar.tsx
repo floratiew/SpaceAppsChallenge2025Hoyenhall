@@ -8,7 +8,7 @@ interface FilterBarProps {
 }
 
 export const FilterBar = ({ filters, onFiltersChange, countries }: FilterBarProps) => {
-  const categories: (Category | 'all')[] = ['all', 'composite', 'health', 'education', 'utilities']
+  const categories: (Category | 'all')[] = ['all', 'composite', 'health', 'education']
 
   return (
     <div className="bg-white p-4 border-b border-gray-200 space-y-4">

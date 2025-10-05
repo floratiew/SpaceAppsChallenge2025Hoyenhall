@@ -1,4 +1,4 @@
-export type Category = 'health' | 'education' | 'utilities' | 'composite'
+export type Category = 'health' | 'education' | 'composite'
 
 export type Tier = 'Low' | 'Watch' | 'Concern' | 'High' | 'Critical'
 
@@ -21,10 +21,10 @@ export interface CityScore {
   city_id: string
   city_name: string
   country: string
-  population_2030: number
-  density_2030: number
+  population_2040: number
+  density_2040: number
   category: Category
-  severity_2030: number // 0-100
+  severity_2040: number // 0-100
   tier: Tier
   required: RequiredResources
   existing: ExistingResources

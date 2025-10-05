@@ -6,8 +6,8 @@ export const exportToCSV = (data: CityScore[], filename: string = 'urban-resourc
   const headers = [
     'City',
     'Country',
-    'Population 2030',
-    'Density 2030',
+    'Population 2040',
+    'Density 2040',
     'Severity Score',
     'Tier',
     'Required Schools',
@@ -31,9 +31,9 @@ export const exportToCSV = (data: CityScore[], filename: string = 'urban-resourc
     ...data.map(city => [
       `"${city.city_name}"`,
       `"${city.country}"`,
-      city.population_2030,
-      city.density_2030,
-      city.severity_2030,
+      city.population_2040,
+      city.density_2040,
+      city.severity_2040,
       city.tier,
       city.required.schools,
       city.existing.schools,

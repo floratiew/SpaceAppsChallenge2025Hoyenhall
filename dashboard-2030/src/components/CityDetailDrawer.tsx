@@ -2,7 +2,7 @@ import { X } from 'lucide-react'
 import { CityScore } from '../types'
 import { TierPill } from './TierPill'
 import { ProgressBar } from './ProgressBar'
-import { formatPopulation, formatDensity, formatWaterUsage } from '../utils/formatting'
+import { formatPopulation, formatDensity } from '../utils/formatting'
 
 interface CityDetailDrawerProps {
   city: CityScore | null
@@ -44,12 +44,12 @@ export const CityDetailDrawer = ({ city, isOpen, onClose }: CityDetailDrawerProp
             <div className="space-y-3">
               <h3 className="text-lg font-medium text-gray-900">Resource Stress Level</h3>
               <div className="flex items-center space-x-3">
-                <TierPill tier={city.tier} severity={city.severity_2030} />
+                <TierPill tier={city.tier} severity={city.severity_2040} />
                 <div className="flex-1">
                   <div className="w-full bg-gray-200 rounded-full h-2">
                     <div
                       className="bg-red-500 h-2 rounded-full transition-all duration-300"
-                      style={{ width: `${city.severity_2030}%` }}
+                      style={{ width: `${city.severity_2040}%` }}
                     />
                   </div>
                 </div>
@@ -58,15 +58,15 @@ export const CityDetailDrawer = ({ city, isOpen, onClose }: CityDetailDrawerProp
 
             {/* Population & Density */}
             <div className="space-y-3">
-              <h3 className="text-lg font-medium text-gray-900">Demographics (2030)</h3>
+              <h3 className="text-lg font-medium text-gray-900">Demographics (2040)</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-gray-50 p-3 rounded-lg">
                   <div className="text-sm text-gray-600">Population</div>
-                  <div className="text-lg font-semibold">{formatPopulation(city.population_2030)}</div>
+                  <div className="text-lg font-semibold">{formatPopulation(city.population_2040)}</div>
                 </div>
                 <div className="bg-gray-50 p-3 rounded-lg">
                   <div className="text-sm text-gray-600">Density</div>
-                  <div className="text-lg font-semibold">{formatDensity(city.density_2030)}</div>
+                  <div className="text-lg font-semibold">{formatDensity(city.density_2040)}</div>
                 </div>
               </div>
             </div>

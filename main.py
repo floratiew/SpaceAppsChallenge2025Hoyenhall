@@ -7,8 +7,8 @@ and prediction for urban infrastructure strain analysis.
 
 import os
 import sys
-import pandas as pd
-import numpy as np
+import pandas as pd  # pyright: ignore[reportMissingImports]
+import numpy as np  # pyright: ignore[reportMissingImports]
 import logging
 from datetime import datetime
 import json

@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { CityScore, FilterState, Category, POPULATION_BANDS } from '../types'
+import { CityScore, FilterState, POPULATION_BANDS } from '../types'
 
 export const useFilters = (data: CityScore[]) => {
   const [filters, setFilters] = useState<FilterState>({
@@ -30,8 +30,8 @@ export const useFilters = (data: CityScore[]) => {
       if (filters.populationBand !== 'all') {
         const band = POPULATION_BANDS.find(b => b.value === filters.populationBand)
         if (band) {
-          if (band.min && city.population_2030 < band.min) return false
-          if (band.max && city.population_2030 > band.max) return false
+          if (band.min && city.population_2040 < band.min) return false
+          if (band.max && city.population_2040 > band.max) return false
         }
       }
 

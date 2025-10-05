@@ -9,11 +9,11 @@ interface RankingTableProps {
   onCityClick: (city: CityScore) => void
 }
 
-type SortField = 'city_name' | 'country' | 'population_2030' | 'severity_2030'
+type SortField = 'city_name' | 'country' | 'population_2040' | 'severity_2040'
 type SortDirection = 'asc' | 'desc'
 
 export const RankingTable = ({ data, onCityClick }: RankingTableProps) => {
-  const [sortField, setSortField] = useState<SortField>('severity_2030')
+  const [sortField, setSortField] = useState<SortField>('severity_2040')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
 
   const handleSort = (field: SortField) => {
@@ -75,10 +75,10 @@ export const RankingTable = ({ data, onCityClick }: RankingTableProps) => {
               <SortButton field="country">Country</SortButton>
             </th>
             <th className="px-6 py-3 text-left">
-              <SortButton field="population_2030">Population 2030</SortButton>
+              <SortButton field="population_2040">Population 2040</SortButton>
             </th>
             <th className="px-6 py-3 text-left">
-              <SortButton field="severity_2030">Severity</SortButton>
+              <SortButton field="severity_2040">Severity</SortButton>
             </th>
             <th className="px-6 py-3 text-left">Tier</th>
           </tr>
@@ -92,23 +92,23 @@ export const RankingTable = ({ data, onCityClick }: RankingTableProps) => {
             >
               <td className="px-6 py-4 whitespace-nowrap">
                 <div className="text-sm font-medium text-gray-900">{city.city_name}</div>
-                <div className="text-sm text-gray-500">{formatDensity(city.density_2030)} density</div>
+                <div className="text-sm text-gray-500">{formatDensity(city.density_2040)} density</div>
               </td>
               <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                 {city.country}
               </td>
               <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                {formatPopulation(city.population_2030)}
+                {formatPopulation(city.population_2040)}
               </td>
               <td className="px-6 py-4 whitespace-nowrap">
                 <div className="flex items-center space-x-2">
                   <div className="w-16 bg-gray-200 rounded-full h-2">
                     <div
-                      className={`h-2 rounded-full ${getSeverityColor(city.severity_2030)}`}
-                      style={{ width: `${city.severity_2030}%` }}
+                      className={`h-2 rounded-full ${getSeverityColor(city.severity_2040)}`}
+                      style={{ width: `${city.severity_2040}%` }}
                     />
                   </div>
-                  <span className="text-sm font-medium text-gray-900">{city.severity_2030}</span>
+                  <span className="text-sm font-medium text-gray-900">{city.severity_2040}</span>
                 </div>
               </td>
               <td className="px-6 py-4 whitespace-nowrap">

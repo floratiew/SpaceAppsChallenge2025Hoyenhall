@@ -1,18 +1,125 @@
 # Urban Resource Stress 2030 Dashboard
 
-A React + TypeScript dashboard for analyzing urban resource stress and infrastructure needs by 2030.
+A React + TypeScript dashboard for visualizing urban infrastructure stress predictions for 2030, featuring interactive maps, data tables, and comprehensive filtering.
 
 ## Features
 
-- **City Rankings**: Sortable table showing cities by resource stress severity
-- **Interactive Filters**: Filter by country, category, population band, and search
-- **City Detail Drawer**: Detailed view of each city's resource requirements vs existing capacity
-- **CSV Export**: Download filtered data for further analysis
+### 🗺️ **Interactive Map Visualization**
+- **HD Map Rendering**: MapLibre GL JS with retina display support
+- **Dual Layer Modes**: Heatmap for regional patterns, circles for city details
+- **Smart Zoom Behavior**: Heatmap at low zooms, circles at high zooms
+- **Interactive Elements**: Hover tooltips, click to view city details
+- **Accessibility**: Color-blind friendly options, high contrast mode
+
+### 📊 **Data Analysis**
+- **Interactive Rankings**: Sortable table showing cities ranked by stress severity
+- **Resource Analysis**: Visual progress bars showing required vs existing infrastructure
+- **Advanced Filtering**: Filter by country, category, population band, and search
+- **City Details**: Detailed drawer showing stress drivers and resource gaps
+- **CSV Export**: Export filtered data for further analysis
+
+### 🎨 **User Experience**
 - **Responsive Design**: Works on desktop and mobile devices
+- **View Toggle**: Switch between table and map views
+- **Real-time Sync**: Filters apply to both table and map simultaneously
+- **Performance Optimized**: Smooth interactions with large datasets
+
+## Tech Stack
+
+- **React 18** with TypeScript
+- **Vite** for fast development and building
+- **MapLibre GL JS** for HD map rendering
+- **Tailwind CSS** for styling
+- **Lucide React** for icons
+- **ESLint + Prettier** for code quality
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Set up environment variables (optional):
+   ```bash
+   cp .env.example .env
+   # Edit .env with your map provider credentials
+   ```
+
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+## Map Configuration
+
+### Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+# Map Configuration
+VITE_BASEMAP_STYLE_URL=https://api.maptiler.com/maps/streets-v2/style.json
+VITE_BASEMAP_TOKEN=your_maptiler_token_here
+
+# API Configuration (for future use)
+VITE_API_URL=http://localhost:3001/api
+```
+
+### Map Providers
+
+The app supports multiple map providers:
+
+- **MapTiler** (default): High-quality vector tiles
+- **Stadia Maps**: Open-source alternative
+- **CARTO**: Enterprise mapping platform
+
+### Basemap Styles
+
+- **Streets**: Detailed street-level information
+- **Satellite**: Aerial imagery
+- **Terrain**: Topographic features
+- **Dark**: Dark theme for reduced eye strain
+
+## Project Structure
+
+```
+src/
+├── components/              # React components
+│   ├── FilterBar.tsx       # Filter controls
+│   ├── RankingTable.tsx    # Data table
+│   ├── CityDetailDrawer.tsx # City details
+│   ├── Map.tsx             # Interactive map
+│   ├── MapLegend.tsx       # Map legend
+│   ├── AccessibilityControls.tsx # A11y controls
+│   └── TierPill.tsx        # Severity badges
+├── data/                   # Data providers
+│   ├── mockData.ts         # Placeholder data
+│   └── geoJsonData.ts      # GeoJSON conversion
+├── hooks/                  # Custom React hooks
+│   └── useFilters.ts       # Filter logic
+├── types/                  # TypeScript definitions
+│   ├── index.ts           # Data contracts
+│   └── map.ts             # Map-specific types
+├── utils/                  # Utility functions
+│   ├── formatting.ts      # Number formatting
+│   └── csvExport.ts       # CSV export
+└── App.tsx                # Main application
+```
 
 ## Data Contract
 
-The application uses a stable data contract defined in `src/types/index.ts`:
+The application uses a consistent `CityScore` interface:
 
 ```typescript
 interface CityScore {
@@ -24,62 +131,143 @@ interface CityScore {
   category: 'health' | 'education' | 'utilities' | 'composite'
   severity_2030: number // 0-100
   tier: 'Low' | 'Watch' | 'Concern' | 'High' | 'Critical'
-  required: { schools: number, beds: number, water_m3_day: number }
-  existing: { schools: number, beds: number, water_m3_day: number }
-  top_drivers: Array<{ feature: string, contribution: number }>
+  required: { schools: number; hospitals: number }
+  existing: { schools: number; hospitals: number }
+  top_drivers: Array<{ feature: string; contribution: number }>
   lon: number
   lat: number
 }
 ```
 
-## Switching from Mock to API
+## Map Features
 
-1. Update `src/data/mockData.ts` to use `fetch()` instead of mock data
-2. Set `VITE_API_URL` environment variable
-3. Ensure API returns the same data structure
+### Layer Modes
+
+- **Heatmap**: Blends severity scores to show regional stress patterns
+- **Circles**: Individual city markers with size based on severity
+
+### Zoom Behavior
+
+- **Zoom ≤ 6**: Heatmap layer active, shows regional patterns
+- **Zoom ≥ 6**: Circle layer active, shows individual cities
+
+### Interactions
+
+- **Hover**: Shows city name, severity, and tier
+- **Click**: Opens city detail drawer
+- **Pan/Zoom**: Smooth navigation with MapLibre GL JS
+
+## API Integration
+
+### Current Implementation
+
+The app currently uses mock data from `src/data/mockData.ts`. To connect to a real API:
+
+1. Update `src/data/mockData.ts` to fetch from your API
+2. Ensure the response matches the `CityScore` interface
+3. Update the `VITE_API_URL` environment variable
+
+### Example API Integration
 
 ```typescript
-// Example API integration
 export const getCityScores = async (): Promise<CityScore[]> => {
-  const response = await fetch(`${import.meta.env.VITE_API_URL}/cities?year=2030&category=composite`)
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/cities`)
   return response.json()
 }
 ```
 
-## Development
+### Future Tile Service Integration
+
+For production scale, consider implementing vector tiles:
+
+#### Option A: PostGIS + pg_tileserv
+```bash
+# Install pg_tileserv
+docker run -p 7800:7800 -e DATABASE_URL=postgresql://user:pass@host/db pramsey/pg_tileserv
+```
+
+#### Option B: Tippecanoe + MBTiles
+```bash
+# Convert GeoJSON to MBTiles
+tippecanoe -o cities.mbtiles cities.geojson
+# Serve with tileserver-gl
+tileserver-gl cities.mbtiles
+```
+
+## Accessibility Features
+
+### Color-Blind Friendly
+- Toggle between standard and color-blind friendly color schemes
+- Blue-magenta color ramp for better differentiation
+
+### High Contrast Mode
+- Enhanced contrast for better visibility
+- Black borders and high contrast text
+
+### Keyboard Navigation
+- Tab navigation through all interactive elements
+- Focus indicators for screen readers
+- ARIA labels for map interactions
+
+## Performance Optimizations
+
+### Client-Side Optimizations
+- Debounced hover queries
+- Throttled redraws
+- Precomputed tier and heatmap weights
+- Memoized filter calculations
+
+### Map Performance
+- Vector tiles for HD rendering
+- Efficient layer switching
+- Optimized GeoJSON data structure
+
+## Building for Production
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
 npm run build
-
-# Preview production build
-npm run preview
 ```
+
+The built files will be in the `dist` directory.
 
 ## Deployment
 
-Deploy to Vercel or Netlify with environment variables:
+### Static Hosting
+The app can be deployed to any static hosting service:
 
-- `VITE_API_URL`: Your API base URL
-- `VITE_NODE_ENV`: Environment (development/production)
+- **Vercel**: Connect your GitHub repository
+- **Netlify**: Drag and drop the `dist` folder
+- **AWS S3**: Upload the `dist` folder to an S3 bucket
 
-## Adding New Fields
+### Environment Variables
+Set the following environment variables in your hosting platform:
 
-1. Update the `CityScore` interface in `src/types/index.ts`
-2. Update mock data in `src/data/mockData.ts`
-3. Update CSV export in `src/utils/csvExport.ts`
-4. Update components as needed
+- `VITE_BASEMAP_STYLE_URL`: Your map provider style URL
+- `VITE_BASEMAP_TOKEN`: Your map provider API token
+- `VITE_API_URL`: Your backend API URL (when ready)
 
-## Tier Classification
+## Development
 
-- **Low**: < 20 severity
-- **Watch**: 20-39 severity  
-- **Concern**: 40-59 severity
-- **High**: 60-79 severity
-- **Critical**: ≥ 80 severity
+### Code Quality
+- ESLint for code linting
+- Prettier for code formatting
+- TypeScript for type safety
+
+### Testing
+```bash
+npm run lint      # Run ESLint
+npm run format    # Run Prettier
+npm run type-check # Run TypeScript compiler
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
+
+## License
+
+MIT License - see LICENSE file for details
